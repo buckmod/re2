@@ -12,7 +12,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-copier copy --trust --defaults --vcs-ref v0.7.2 gh:buckmod/buck2-cpp-starter "$work/app"
+copier copy --trust --defaults --vcs-ref v0.7.3 gh:buckmod/buck2-cpp-starter "$work/app"
 cd "$work/app"
 mkdir -p vendor/re2/tests tests
 cp -R "$repo"/{.buckconfig,.buckconfig.d,BUCK,MODULE.bzl} vendor/re2/
@@ -21,6 +21,8 @@ cp "$repo/tests/upstream.bzl" vendor/re2/tests/
 ./buck2 mod check
 ./buck2 mod graph > "$work/modules"
 grep -q 'buckmod/abseil@' "$work/modules"
+./buck2 mod inspect buckmod/abseil --targets > "$work/abseil"
+grep -Fxq 'buckmod.abseil//:strings' "$work/abseil"
 if grep -q 'buckmod/googletest@' "$work/modules"; then
     echo "GoogleTest escaped the development dependency graph" >&2
     exit 1

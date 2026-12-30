@@ -16,6 +16,10 @@ Add RE2 from the official Registry in a
 ./buck2 mod check
 ```
 
+Run `./buck2 mod inspect re2 --targets` to list public targets using the
+root alias. A query for the transitive dependency `buckmod/abseil` shows
+canonical labels such as `buckmod.abseil//:strings`.
+
 To try a local checkout in `vendor/re2`, use
 `./buckmod add buckmod/re2 --path vendor/re2 --yes` instead.
 
